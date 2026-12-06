@@ -1,0 +1,58 @@
+{
+  "wcagFailures": [],
+  "apcaBodyBelow75": [
+    {
+      "route": "mobile:slbm-landing",
+      "pair": {
+        "sample": "Recommended",
+        "fg": "rgb(0,104,173)",
+        "bg": "rgb(235,232,226)",
+        "fontSizePx": 13,
+        "isLarge": false,
+        "wcag2": 4.79,
+        "wcagPass": true,
+        "apcaLc": 65.2
+      }
+    },
+    {
+      "route": "mobile:order-ticket",
+      "pair": {
+        "sample": "Recommended",
+        "fg": "rgb(0,104,173)",
+        "bg": "rgb(235,232,226)",
+        "fontSizePx": 13,
+        "isLarge": false,
+        "wcag2": 4.79,
+        "wcagPass": true,
+        "apcaLc": 65.2
+      }
+    },
+    {
+      "route": "desktop:slbm-landing",
+      "pair": {
+        "sample": "Recommended",
+        "fg": "rgb(0,104,173)",
+        "bg": "rgb(235,232,226)",
+        "fontSizePx": 13,
+        "isLarge": false,
+        "wcag2": 4.79,
+        "wcagPass": true,
+        "apcaLc": 65.2
+      }
+    },
+    {
+      "route": "desktop:order-ticket",
+      "pair": {
+        "sample": "Recommended",
+        "fg": "rgb(0,104,173)",
+        "bg": "rgb(235,232,226)",
+        "fontSizePx": 13,
+        "isLarge": false,
+        "wcag2": 4.79,
+        "wcagPass": true,
+        "apcaLc": 65.2
+      }
+    }
+  ],
+  "apcaMissCount": 4
+}
