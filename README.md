@@ -6,6 +6,25 @@ Built from `/docs/Nubra_SLBM_PRD.md`, `/docs/Nubra_SLBM_Tech_Stack.md` (Section 
 
 ---
 
+## Live demo
+
+LIVE_URL_HERE
+
+## Reviewer guide
+
+1. **Open `/holdings`** to inspect eligible vs. ineligible shares, idle days, and portfolio lendable value.
+2. **Follow the happy path** on `RELIANCE`: tap `Earn on idle shares` → review the SLBM landing page & estimator → configure quantity, tenure, and fee on `/slbm/lend/RELIANCE` → consent and place the order on `/slbm/review` → watch `Submitted → Pending → Matched → Active` on `/slbm/order/:id` and manage it in `/slbm/my-lending`.
+3. **Use `Demo controls`** (bottom-right) to test failure and edge states (`F1` rejected / pledged shares, `F2` unmatched / expired, `F3` partial match, `F4`–`F7`) and inspect the live analytics Event log.
+
+## Tech
+
+- **Frontend:** React 18, TypeScript, Vite (lazy-loaded routes, `base: "/"`), Tailwind CSS (`#f4f1ea` Warm Paper Ledger tokens), Framer Motion, Lucide React
+- **State & Persistence:** Zustand + pure order state machine (`src/state/orderMachine.ts`), `sessionStorage` rehydration with graceful `/slbm` fallback
+- **Typography:** Self-hosted IBM Plex Sans & IBM Plex Mono via `@fontsource` (`font-display: swap`)
+- **Quality & Hosting:** ESLint, unit tests, Playwright E2E + axe-core + WCAG 2 / APCA contrast audit, Vercel (`vercel.json`) & Netlify (`public/_redirects`) SPA routing
+
+---
+
 ## How to Run
 
 ```bash
