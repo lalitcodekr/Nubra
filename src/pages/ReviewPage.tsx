@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Check } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
@@ -36,29 +36,19 @@ function ReceiptRow({ label, value, bold = false }: ReceiptRowProps) {
 
 export function ReviewPage() {
   const navigate = useNavigate();
-  const { draft, placeOrder } = useSlbmStore();
+  const { draft, placeOrder, addToast } = useSlbmStore();
   const [consented, setConsented] = useState(false);
   const [placing, setPlacing] = useState(false);
 
+  useEffect(() => {
+    if (!draft && !placing) {
+      addToast("Session reset. Start again.", "info");
+      navigate("/slbm", { replace: true });
+    }
+  }, [draft, placing, addToast, navigate]);
+
   if (!draft) {
-    return (
-      <div className="min-h-screen flex flex-col bg-ground text-text">
-        <AppHeader />
-        <main className="flex-1 container-page py-12">
-          <div className="bg-surface p-6 max-w-lg space-y-4">
-            <h1 className="text-h2">No lending order in progress</h1>
-            <p className="text-base text-text-2">
-              Start from your holdings or the SLBM page to configure a lend
-              order.
-            </p>
-            <Link to="/slbm" className="btn-primary">
-              Go to SLBM
-            </Link>
-          </div>
-        </main>
-        <AppFooter />
-      </div>
-    );
+    return null;
   }
 
   const feeBand: [number, number] =

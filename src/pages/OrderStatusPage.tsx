@@ -13,7 +13,7 @@ import { formatINR } from "@/lib/format";
 export function OrderStatusPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { orders, dispatchOrderAction, scheduleLifecycle } = useSlbmStore();
+  const { orders, dispatchOrderAction, scheduleLifecycle, addToast } = useSlbmStore();
 
   const order = orders.find((o) => o.id === id);
 
@@ -24,6 +24,13 @@ export function OrderStatusPage() {
   const [windowSeconds, setWindowSeconds] = useState(240);
 
   useEffect(() => {
+    if (!order) {
+      addToast("Session reset. Start again.", "info");
+      navigate("/slbm", { replace: true });
+    }
+  }, [order, addToast, navigate]);
+
+  useEffect(() => {
     if (order?.status !== "Pending") return;
     const timer = window.setInterval(() => {
       setWindowSeconds((s) => Math.max(0, s - 1));
@@ -32,23 +39,7 @@ export function OrderStatusPage() {
   }, [order?.status]);
 
   if (!order) {
-    return (
-      <div className="min-h-screen flex flex-col bg-ground text-text">
-        <AppHeader />
-        <main className="flex-1 container-page py-12">
-          <div className="bg-surface p-6 max-w-lg space-y-4 border border-hairline">
-            <h1 className="text-h1">Order not found</h1>
-            <p className="text-base text-text-2">
-              Order &ldquo;{id}&rdquo; does not exist in your current session.
-            </p>
-            <Link to="/slbm/my-lending" className="btn-primary">
-              Go to My Lending
-            </Link>
-          </div>
-        </main>
-        <AppFooter />
-      </div>
-    );
+    return null;
   }
 
   const lowerSuggestedFee = Math.max(0.8, Number((order.feePct - 0.4).toFixed(1)));

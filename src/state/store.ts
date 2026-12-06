@@ -84,10 +84,55 @@ interface SlbmStore {
   resetAll: () => void;
 }
 
+const SESSION_STORAGE_KEY = "nubra-slbm-session";
+
+interface PersistedSession {
+  orders?: LendOrder[];
+  draft?: OrderDraft | null;
+}
+
+function loadSession(): PersistedSession {
+  try {
+    if (typeof window === "undefined" || !window.sessionStorage) return {};
+    const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as PersistedSession;
+    return {
+      orders: Array.isArray(parsed.orders) ? parsed.orders : undefined,
+      draft: parsed.draft !== undefined ? parsed.draft : undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
+function saveSession(orders: LendOrder[], draft: OrderDraft | null) {
+  try {
+    if (typeof window === "undefined" || !window.sessionStorage) return;
+    window.sessionStorage.setItem(
+      SESSION_STORAGE_KEY,
+      JSON.stringify({ orders, draft })
+    );
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+function clearSession() {
+  try {
+    if (typeof window === "undefined" || !window.sessionStorage) return;
+    window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+const initialSession = loadSession();
+
 export const useSlbmStore = create<SlbmStore>((set, get) => ({
   holdings: INITIAL_HOLDINGS,
-  orders: SEED_ORDERS,
-  draft: null,
+  orders: initialSession.orders ?? SEED_ORDERS,
+  draft: initialSession.draft ?? null,
   demoOpen: false,
   demoScenario: "happy",
   demoNoEligible: false,
@@ -332,6 +377,7 @@ export const useSlbmStore = create<SlbmStore>((set, get) => ({
     Object.values(activeTimers)
       .flat()
       .forEach((t) => window.clearTimeout(t));
+    clearSession();
     set({
       holdings: INITIAL_HOLDINGS,
       orders: SEED_ORDERS,
@@ -345,6 +391,13 @@ export const useSlbmStore = create<SlbmStore>((set, get) => ({
     });
   },
 }));
+
+// Persist orders and draft to sessionStorage safely
+useSlbmStore.subscribe((state, prevState) => {
+  if (state.orders !== prevState.orders || state.draft !== prevState.draft) {
+    saveSession(state.orders, state.draft);
+  }
+});
 
 // Wire up analytics subscription once
 subscribeEvents((ev) => {
