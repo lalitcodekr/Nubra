@@ -130,7 +130,7 @@ export function AppFooter() {
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-small text-text-3">
-          <span>© 2026 Nubra (Prototype). All figures illustrative.</span>
+          <span>Prototype for the Nubra PM take-home. Illustrative data</span>
           <span>SLBM Prototype · Warm Paper Ledger System</span>
         </div>
       </div>
