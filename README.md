@@ -8,7 +8,13 @@ Built from `/docs/Nubra_SLBM_PRD.md`, `/docs/Nubra_SLBM_Tech_Stack.md` (Section 
 
 ## Live demo
 
-LIVE_URL_HERE
+https://nubra-omega.vercel.app/
+
+### GitHub Repo "About" Suggestion
+
+- **Description:** `Clickable mobile-first & desktop prototype for Nubra's SLBM (Securities Lending and Borrowing Mechanism) page and first lending order journey — Warm Paper Ledger UI, React + TypeScript + Vite + Zustand.`
+- **Website:** `https://nubra-omega.vercel.app/`
+- **Topics:** `slbm`, `fintech`, `react`, `typescript`, `tailwindcss`, `zustand`, `playwright`, `prototype`
 
 ## Reviewer guide
 

@@ -47,3 +47,31 @@
 - **Known prototype limitations:**
   - In `fullPage: true` Playwright screenshots, `position: fixed` elements (`Demo controls` collapsed button) are rendered at their `scrollY = 0` viewport offset (`bottom: 16px`), which visually sits over mid-page content in full-page stitched captures; at runtime, `pb-24` on `AppFooter` and `pb-20` on mobile `OrderTicketPage` ensure the launcher never obscures footer text or primary CTAs when scrolled.
   - All holdings, price series, fee bands, and settlement participant marks remain illustrative mock data.
+
+---
+
+## Live deployment
+
+**URL:** `https://nubra-omega.vercel.app/`  
+**Date:** 6 December 2026  
+**Viewports tested:** `390×844` (mobile) and `1440×900` (desktop)  
+**Screenshots:** [`/docs/screens/live/`](./screens/live/) (`20` full-page captures)
+
+| Check | Mobile (`390×844`) | Desktop (`1440×900`) | Evidence |
+|---|---|---|---|
+| Direct route `/` (`→ /holdings`) | **PASS** | **PASS** | HTTP `200`, `#root` rendered, `0px` overflow |
+| Direct route `/holdings` | **PASS** | **PASS** | HTTP `200`, `mobile-holdings.png`, `desktop-holdings.png` |
+| Direct route `/stock/reliance` | **PASS** | **PASS** | HTTP `200`, `mobile-stock-reliance.png`, `desktop-stock-reliance.png` |
+| Direct route `/slbm` | **PASS** | **PASS** | HTTP `200`, `mobile-slbm.png`, `desktop-slbm.png` |
+| Direct route `/slbm/lend/RELIANCE` | **PASS** | **PASS** | HTTP `200`, `mobile-ticket.png`, `desktop-ticket.png` |
+| Direct route `/slbm/review` | **PASS** | **PASS** | HTTP `200`, `#root` rendered, `0px` overflow |
+| Direct route `/slbm/my-lending` | **PASS** | **PASS** | HTTP `200`, `mobile-my-lending.png`, `desktop-my-lending.png` |
+| Direct route `/slbm/order/bogus` (graceful redirect) | **PASS** | **PASS** | HTTP `200`, redirects to `/slbm` without crash |
+| Hard refresh on `/slbm/review` | **PASS** | **PASS** | `Place lending order` visible post-reload, `0px` overflow |
+| Hard refresh on `/slbm/order/:id` | **PASS** | **PASS** | Active order state preserved post-reload, `0px` overflow |
+| Happy path (`Holdings → Stock → SLBM → Ticket → Review → Place → Pending → Matched → Active → My Lending`) | **PASS** | **PASS** | `mobile-review.png`, `desktop-review.png`, `mobile-order-active.png`, `desktop-order-active.png` |
+| F1 rejected + `Adjust to 88 shares` via Demo controls | **PASS** | **PASS** | `mobile-f1-rejected.png`, `desktop-f1-rejected.png` (`qty=88`) |
+| F2 unmatched + `Lower fee` via Demo controls | **PASS** | **PASS** | `mobile-f2-unmatched.png`, `desktop-f2-unmatched.png` |
+| F3 partial match + `Keep pending` via Demo controls | **PASS** | **PASS** | `mobile-f3-partial.png`, `desktop-f3-partial.png` |
+| Zero console / page errors | **PASS** | **PASS** | `0` console errors, `0` uncaught page errors |
+| Zero failed network requests (404s for fonts/assets) | **PASS** | **PASS** | `0` HTTP ≥ 400 responses or failed requests |
