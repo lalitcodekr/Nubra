@@ -519,10 +519,7 @@ export function SlbmLandingPage() {
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <h3 className="text-h2">{opt.label}</h3>
                       {opt.recommended && (
-                        <span
-                          className="text-small font-mono font-medium px-2 py-0.5 border border-accent"
-                          style={{ color: "var(--accent)" }}
-                        >
+                        <span className="inline-block text-[14px] font-mono font-medium px-2 py-0.5 border border-accent bg-ground text-text">
                           Recommended
                         </span>
                       )}

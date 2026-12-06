@@ -413,10 +413,7 @@ export function OrderTicketPage() {
                       )}
                     </div>
                     {opt.recommended ? (
-                      <span
-                        className="text-[13px] font-mono font-medium mt-1"
-                        style={{ color: "var(--accent)" }}
-                      >
+                      <span className="inline-block w-fit text-[14px] font-mono font-medium px-1.5 py-0.5 border border-accent bg-ground text-text mt-1">
                         Recommended
                       </span>
                     ) : (
@@ -458,10 +455,7 @@ export function OrderTicketPage() {
                     <Check className="w-4 h-4 shrink-0 text-text" aria-hidden="true" />
                   )}
                 </div>
-                <span
-                  className="text-[13px] font-mono font-medium mt-1"
-                  style={{ color: "var(--accent)" }}
-                >
+                <span className="inline-block w-fit text-[14px] font-mono font-medium px-1.5 py-0.5 border border-accent bg-ground text-text mt-1">
                   Recommended
                 </span>
               </button>
