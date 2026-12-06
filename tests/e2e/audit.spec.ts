@@ -73,7 +73,7 @@ test.describe("C2, C3, C4: Invariants, Accessibility, Contrast & Visual Screens"
         .getByRole("button", { name: /Demo controls/i })
         .boundingBox();
       const footerCopyrightBox = await page
-        .getByText(/© 2026 Nubra/i)
+        .getByText(/Prototype for the Nubra PM take-home/i)
         .boundingBox();
       if (launcherBox && footerCopyrightBox) {
         const overlapsY =
@@ -103,6 +103,9 @@ test.describe("C2, C3, C4: Invariants, Accessibility, Contrast & Visual Screens"
 
       // Keyboard tab-through & visible focus ring on ticket + review consent
       await page.goto("/slbm/lend/RELIANCE");
+      await page
+        .getByRole("button", { name: /Review lending order/i })
+        .waitFor({ state: "visible" });
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       const activeOutline = await page.evaluate(() => {

@@ -286,12 +286,40 @@ for (const vp of VIEWPORTS) {
       expect(placedMatches.length).toBe(1);
       await page.getByRole("button", { name: "Close Demo controls" }).click();
 
-      // Friendly not-found states
+      // Graceful redirect on missing order + friendly not-found state on unknown stock
       await page.goto("/slbm/order/bogus");
-      await expect(page.getByRole("heading", { name: "Order not found" })).toBeVisible();
+      await expect(page).toHaveURL(/\/slbm$/);
+      await expect(page.getByText(/Session reset\. Start again\./i)).toBeVisible();
 
       await page.goto("/stock/xyz");
       await expect(page.getByRole("heading", { name: "Stock not found" })).toBeVisible();
+
+      // Deep links & unknown path 404 check
+      for (const route of [
+        "/slbm",
+        "/holdings",
+        "/stock/reliance",
+        "/slbm/lend/RELIANCE",
+        "/slbm/review",
+        "/slbm/my-lending",
+      ]) {
+        const res = await page.goto(route);
+        expect(res?.status()).toBe(200);
+        await expect(page.locator("#root")).not.toBeEmpty();
+      }
+
+      // Refresh on /slbm/lend/RELIANCE and /slbm/review with active draft
+      await page.goto("/slbm/lend/RELIANCE");
+      await page.reload();
+      await expect(page.getByRole("button", { name: /Review lending order/i })).toBeVisible();
+      await page.getByRole("button", { name: /Review lending order/i }).click();
+      await expect(page).toHaveURL(/\/slbm\/review$/);
+      await page.reload();
+      await expect(page.getByRole("button", { name: /Place lending order/i })).toBeVisible();
+
+      // Unknown path shows friendly not-found page
+      await page.goto("/this-route-does-not-exist");
+      await expect(page.getByRole("heading", { name: "This page does not exist" })).toBeVisible();
     });
   });
 }
